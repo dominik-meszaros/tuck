@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION="${1:-1.0}"
-swift build -c release --arch arm64 --arch x86_64 --product Tuck
-BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+swift build ${SWIFT_BUILD_FLAGS:-} -c release --arch arm64 --arch x86_64 --product Tuck
+BIN="$(swift build ${SWIFT_BUILD_FLAGS:-} -c release --arch arm64 --arch x86_64 --show-bin-path)"
 OUT="build/Tuck.app"
 rm -rf "$OUT"; mkdir -p "$OUT/Contents/MacOS" "$OUT/Contents/Resources"
 cp "$BIN/Tuck" "$OUT/Contents/MacOS/Tuck"
@@ -28,6 +28,7 @@ cat > "$OUT/Contents/Info.plist" <<PLIST
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
+  <key>DGSlug</key><string>tuck</string>
 </dict></plist>
 PLIST
 codesign --force --deep --sign - "$OUT"
