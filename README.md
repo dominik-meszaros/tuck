@@ -14,6 +14,14 @@ Hide the menu bar icons you rarely need behind one thin line. Click the line, or
 
 Tuck puts a thin status item in the menu bar. To tuck, it makes that item very wide, which pushes every icon to its left off the edge of the screen. Showing them again shrinks it back. No other app is touched.
 
+## Install with Homebrew
+
+```sh
+brew install dominik-meszaros/tap/tuck
+```
+
+Homebrew builds Tuck from source (it needs Xcode), then tells you how to open it.
+
 ## Build
 
 Requires macOS 14+ and Xcode 15+.
